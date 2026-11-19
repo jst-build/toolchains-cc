@@ -12,15 +12,13 @@
       "branch": "protobuf/v29.0",
       "config": "bundled.json",
       "url": "https://github.com/jst-build/imports-cc",
-      "repos": [{"alias": "protobuf", "map": {"toolchain": "base_toolchain"}}]
+      "repos": [{"alias": "protobuf", "remap": {"toolchain": "base_toolchain"}}]
     }
   ],
   "repositories": {
-    "targets": {"repository": {"type": "file", "path": "targets"}},
     "toolchain": {
       "repository": "base_toolchain",
-      "target_root": "targets",
-      "rule_root": "base_toolchain",
+      "local_target_root": "targets",
       "bindings": {"base": "base_toolchain", "protobuf": "protobuf"}
     }
   }

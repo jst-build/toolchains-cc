@@ -1,0 +1,45 @@
+{
+  // C/C++ options, taken from the base toolchain
+  cc_opts: {
+    type: '//cc:options',
+    base: '@base//:cc_opts',
+  },
+
+  // C/C++ proto options, using the bundled Protobuf (no base, so the base
+  // toolchain's protoc and libprotobuf are not inherited)
+  cc_proto_opts: {
+    type: '//cc/proto:options',
+    protoc: 'protobuf/bin/protoc',
+    toolchain: 'protobuf_toolchain',
+    deps: ['@protobuf//:libprotobuf'],
+  },
+
+  // Restage Protobuf installation into subdirectory 'protobuf' so it does not
+  // conflict with other potential toolchains.
+  protobuf_toolchain: {
+    type: 'install',
+    dirs: [['@protobuf//:INSTALL', 'protobuf']],
+  },
+
+  // further options, taken from the base toolchain
+  cc_grpc_opts: {
+    type: '//cc/grpc:options',
+    base: '@base//:cc_grpc_opts',
+  },
+  cc_foreign_opts: {
+    type: '//cc/foreign:options',
+    base: '@base//:cc_foreign_opts',
+  },
+  cc_pkgconfig_opts: {
+    type: '//cc/pkgconfig:options',
+    base: '@base//:cc_pkgconfig_opts',
+  },
+  sh_opts: {
+    type: '//shell:options',
+    base: '@base//:sh_opts',
+  },
+  patch_opts: {
+    type: '//patch:options',
+    base: '@base//:patch_opts',
+  },
+}
