@@ -5,53 +5,53 @@
     deps: [jst.tree('.')],
   },
 
-  // The libc++ shared library target.
+  // The libc++ shared library: the library and its SONAME symlink.
   libcxx_shared: {
-    type: @'rules//CC/prebuilt:library',
-    name: ['libc++'],
-    lib: ['file_libcxx_so_1'],
+    type: '@rules//cc/prebuilt:library',
+    name: 'libc++',
+    lib: [
+      'lib/x86_64-unknown-linux-gnu/libc++.so.1.0',
+      'lib/x86_64-unknown-linux-gnu/libc++.so.1',
+    ],
     deps: ['libcxxabi_shared', 'libunwind_shared'],
   },
 
-  // The libc++abi shared library target.
+  // The libc++abi shared library: the library and its SONAME symlink.
   libcxxabi_shared: {
-    type: @'rules//CC/prebuilt:library',
-    name: ['libc++abi'],
-    lib: ['file_libcxxabi_so_1'],
+    type: '@rules//cc/prebuilt:library',
+    name: 'libc++abi',
+    lib: [
+      'lib/x86_64-unknown-linux-gnu/libc++abi.so.1.0',
+      'lib/x86_64-unknown-linux-gnu/libc++abi.so.1',
+    ],
   },
 
-  // The libunwind shared library target.
+  // The libunwind shared library: the library and its SONAME symlink.
   libunwind_shared: {
-    type: @'rules//CC/prebuilt:library',
-    name: ['libunwind'],
-    lib: ['file_libunwind_so_1'],
-  },
-
-  // Extract libc++.so.1 from installation (resolve symlink)
-  file_libcxx_so_1: {
-    type: 'generic',
-    deps: ['INSTALL'],
-    cmds: ['cp -L lib/x86_64-unknown-linux-gnu/libc++.so.1 .'],
-    outs: ['libc++.so.1'],
-  },
-
-  // Extract libc++abi.so.1 from installation (resolve symlink)
-  file_libcxxabi_so_1: {
-    type: 'generic',
-    deps: ['INSTALL'],
-    cmds: [
-      'cp -L lib/x86_64-unknown-linux-gnu/libc++abi.so.1 .',
+    type: '@rules//cc/prebuilt:library',
+    name: 'libunwind',
+    lib: [
+      'lib/x86_64-unknown-linux-gnu/libunwind.so.1.0',
+      'lib/x86_64-unknown-linux-gnu/libunwind.so.1',
     ],
-    outs: ['libc++abi.so.1'],
   },
 
-  // Extract libunwind.so.1 from installation (resolve symlink)
-  file_libunwind_so_1: {
-    type: 'generic',
-    deps: ['INSTALL'],
-    cmds: [
-      'cp -L lib/x86_64-unknown-linux-gnu/libunwind.so.1 .',
-    ],
-    outs: ['libunwind.so.1'],
+  // The libc++ static library. The unwinder is taken from libgcc (linked
+  // statically with "-static-libgcc"), so libunwind is not needed. As C
+  // code does not use it, C-only targets can still be linked as C.
+  libcxx_static: {
+    type: '@rules//cc/prebuilt:library',
+    name: 'libc++',
+    pure_C: true,
+    lib: ['lib/x86_64-unknown-linux-gnu/libc++.a'],
+    deps: ['libcxxabi_static'],
+  },
+
+  // The libc++abi static library.
+  libcxxabi_static: {
+    type: '@rules//cc/prebuilt:library',
+    name: 'libc++abi',
+    pure_C: true,
+    lib: ['lib/x86_64-unknown-linux-gnu/libc++abi.a'],
   },
 }

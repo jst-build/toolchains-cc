@@ -9,11 +9,9 @@
     }
   ],
   "repositories": {
-    "targets": {"repository": {"type": "file", "path": "targets"}},
     "toolchain": {
       "repository": "base_toolchain",
-      "target_root": "targets",
-      "rule_root": "base_toolchain",
+      "local_target_root": "targets",
       "bindings": {"base": "base_toolchain", "clang": "clang"}
     },
     "clang": {
@@ -24,7 +22,7 @@
         "content": "495971397e90fef8f731a1f1ad3ca1d25e845b9a",
         "subdir": "clang+llvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04"
       },
-      "target_root": "targets",
+      "local_target_root": "targets",
       "target_file_name": "clang.TARGETS",
       "bindings": {"rules": "base_toolchain"}
     }
