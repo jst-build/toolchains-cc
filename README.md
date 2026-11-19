@@ -7,7 +7,7 @@ be taken from the system by default (see [Repository Remapping](#repository-rema
 ## How to use this Repository
 
 To import `toolchain` to your repository, add the following code to the *imports
-section* of your `repos.in.json` and run `jst-lock` to generate the final
+section* of your `repos.in.json` and run `jst lock` to generate the final
 repository lock-file
 
 ```jsonc
@@ -48,7 +48,7 @@ Remappings may happen independently of each other.
   { // ...
     "repos": [{
       "alias": "toolchain",
-      "map": {
+      "remap": {
         "base_toolchain": "my-custom-toolchain",
         "protobuf": "my-protobuf-built-with-my-custom-toolchain"
       }

@@ -1,20 +1,13 @@
 {
   "main": "toolchain",
   "repositories": {
-    "targets": {
-      "repository": {
-        "type": "file",
-        "path": "targets"
-      }
-    },
     "toolchain": {
       "repository": "base_toolchain",
-      "target_root": "targets",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain",
         "protobuf": "protobuf"
-      }
+      },
+      "target_root": "targets"
     },
     "base_toolchain": {
       "repository": "base_toolchain/rules",
@@ -26,7 +19,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/rules-cc",
         "branch": "master",
-        "commit": "9279f494cf11696d4ad28ad33480e1edfafb92c2",
+        "commit": "889fdd1f0d055589671cedb5b7694a35ad45e60c",
         "subdir": "rules"
       }
     },
@@ -35,7 +28,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/toolchains-cc",
         "branch": "system",
-        "commit": "c6ab89cb0f54ecf9dc7e7e37384466e81e9b09b4",
+        "commit": "5322682e189fa9344d1f83281fb53c850ca73af7",
         "subdir": "targets"
       }
     },
@@ -51,8 +44,8 @@
       "target_root": "protobuf/protobuf/targets",
       "bindings": {
         "rules": "protobuf/protobuf/rules",
-        "zlib": "protobuf/zlib",
-        "absl": "protobuf/absl"
+        "absl": "protobuf/absl",
+        "zlib": "protobuf/zlib"
       }
     },
     "protobuf/absl": {
@@ -75,14 +68,13 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "patches"
       }
     },
     "protobuf/absl/rules": {
       "repository": "base_toolchain",
       "target_root": "protobuf/absl/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -90,7 +82,6 @@
     "protobuf/protobuf/rules": {
       "repository": "base_toolchain",
       "target_root": "protobuf/protobuf/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -114,7 +105,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "config"
       }
     },
@@ -123,7 +114,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "targets"
       }
     },
@@ -132,7 +123,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc",
         "branch": "protobuf/v35.1",
-        "commit": "b5674c0aeca954c0eeaa804374931135131becf3",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "config"
       }
     },
@@ -141,7 +132,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc",
         "branch": "protobuf/v35.1",
-        "commit": "b5674c0aeca954c0eeaa804374931135131becf3",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "targets"
       }
     },
@@ -150,8 +141,14 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "zlib/v1.3.1",
-        "commit": "bed9d827862863261b547d6ae45bfb4079102e4f",
+        "commit": "3352985a4a74c02f7498e72e297309cddd792ad8",
         "subdir": "targets"
+      }
+    },
+    "targets": {
+      "repository": {
+        "type": "file",
+        "path": "targets"
       }
     }
   }
