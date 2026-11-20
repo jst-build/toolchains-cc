@@ -8,7 +8,7 @@ All other compilers and tools will be taken from the system by default (see
 ## How to use this Repository
 
 To import `toolchain` to your repository, add the following code to the *imports
-section* of your `repos.in.json` and run `jst-lock` to generate the final
+section* of your `repos.in.json` and run `jst lock` to generate the final
 repository lock-file
 
 ```jsonc
@@ -41,7 +41,7 @@ This toolchain repository can be imported with four remappings:
   targets `INSTALL` and `libprotobuf`. It is recommended to build Protobuf with
   the same base toolchain.
 - `grpc`: The bundled gRPC repository, which must provide the top-level
-  targets `grpc_cpp_plugin` and `libgrpc++`. It is recommended to build gRPC
+  targets `grpc_cpp_plugin` and `grpcxx`. It is recommended to build gRPC
   with the same Protobuf mapping and base toolchain.
 
 > [!WARNING]
@@ -57,7 +57,7 @@ gRPC and Protobuf):
   { // ...
     "repos": [{
       "alias": "toolchain",
-      "map": {
+      "remap": {
         "base_toolchain": "my-custom-toolchain"
       }
     }]
@@ -73,7 +73,7 @@ gRPC and Protobuf):
   { // ...
     "repos": [{
       "alias": "toolchain",
-      "map": {
+      "remap": {
         "base_toolchain": "my-custom-toolchain",
         "protobuf": "my-protobuf-built-with-my-custom-toolchain",
         "grpc": "my-grpc-built-with-my-protobuf-and-my-custom-toolchain"

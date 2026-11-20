@@ -1,21 +1,14 @@
 {
   "main": "toolchain",
   "repositories": {
-    "targets": {
-      "repository": {
-        "type": "file",
-        "path": "targets"
-      }
-    },
     "toolchain": {
       "repository": "base_toolchain",
-      "target_root": "targets",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain",
         "grpc": "grpc",
         "protobuf": "protobuf"
-      }
+      },
+      "target_root": "targets"
     },
     "base_toolchain": {
       "repository": "base_toolchain/rules",
@@ -27,7 +20,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/rules-cc",
         "branch": "master",
-        "commit": "9279f494cf11696d4ad28ad33480e1edfafb92c2",
+        "commit": "889fdd1f0d055589671cedb5b7694a35ad45e60c",
         "subdir": "rules"
       }
     },
@@ -36,7 +29,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/toolchains-cc",
         "branch": "system",
-        "commit": "c6ab89cb0f54ecf9dc7e7e37384466e81e9b09b4",
+        "commit": "5322682e189fa9344d1f83281fb53c850ca73af7",
         "subdir": "targets"
       }
     },
@@ -56,11 +49,11 @@
       "bindings": {
         "rules": "grpc/grpc/rules",
         "protobuf": "protobuf",
-        "ssl": "grpc/ssl",
         "absl": "grpc/absl",
-        "zlib": "grpc/zlib",
+        "cares": "grpc/cares",
         "re2": "grpc/re2",
-        "cares": "grpc/cares"
+        "ssl": "grpc/ssl",
+        "zlib": "grpc/zlib"
       }
     },
     "grpc/absl": {
@@ -83,14 +76,13 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "patches"
       }
     },
     "grpc/absl/rules": {
       "repository": "base_toolchain",
       "target_root": "grpc/absl/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -112,7 +104,6 @@
     "grpc/cares/rules": {
       "repository": "base_toolchain",
       "target_root": "grpc/cares/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -120,7 +111,6 @@
     "grpc/grpc/rules": {
       "repository": "grpc/proto_toolchain",
       "target_root": "grpc/grpc/config",
-      "rule_root": "grpc/proto_toolchain",
       "bindings": {
         "base": "grpc/proto_toolchain"
       }
@@ -128,7 +118,6 @@
     "grpc/proto_toolchain": {
       "repository": "base_toolchain",
       "target_root": "grpc/proto_toolchain/targets",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain",
         "protobuf": "protobuf"
@@ -137,7 +126,6 @@
     "grpc/protobuf/rules": {
       "repository": "base_toolchain",
       "target_root": "grpc/protobuf/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -160,7 +148,6 @@
     "grpc/re2/rules": {
       "repository": "base_toolchain",
       "target_root": "grpc/re2/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -182,7 +169,6 @@
     "grpc/ssl/rules": {
       "repository": "base_toolchain",
       "target_root": "grpc/ssl/config",
-      "rule_root": "base_toolchain",
       "bindings": {
         "base": "base_toolchain"
       }
@@ -206,7 +192,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "config"
       }
     },
@@ -215,7 +201,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "e74dbbb72f2ef384bc453e552bd8900fd58dbdea",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "targets"
       }
     },
@@ -224,7 +210,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "cares/v1.34.8",
-        "commit": "f003428b9eebe3c59c997876bfdc819d585bfd84",
+        "commit": "1159d0b4b787ec93a8aa43093aeef8dec8cc5e79",
         "subdir": "config"
       }
     },
@@ -233,7 +219,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "cares/v1.34.8",
-        "commit": "f003428b9eebe3c59c997876bfdc819d585bfd84",
+        "commit": "1159d0b4b787ec93a8aa43093aeef8dec8cc5e79",
         "subdir": "targets"
       }
     },
@@ -242,7 +228,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "grpc/v1.83.0",
-        "commit": "3fad66381cfa155e1f6bf3bb9521513f9c9b3349",
+        "commit": "facba71d34baa232138bf76c01defa5ececafc8f",
         "subdir": "config"
       }
     },
@@ -251,7 +237,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "grpc/v1.83.0",
-        "commit": "3fad66381cfa155e1f6bf3bb9521513f9c9b3349",
+        "commit": "facba71d34baa232138bf76c01defa5ececafc8f",
         "subdir": "targets"
       }
     },
@@ -260,7 +246,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/toolchains-cc.git",
         "branch": "protobuf/v35.1",
-        "commit": "e726ec464a97bc7af58fe04549bb6139c26e03ae",
+        "commit": "581f3afb21f75b1d869e076f38faaeb2915e304c",
         "subdir": "targets"
       }
     },
@@ -269,7 +255,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "protobuf/v35.1",
-        "commit": "b5674c0aeca954c0eeaa804374931135131becf3",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "config"
       }
     },
@@ -278,7 +264,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "protobuf/v35.1",
-        "commit": "b5674c0aeca954c0eeaa804374931135131becf3",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "targets"
       }
     },
@@ -287,7 +273,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "re2/v2025-11-05",
-        "commit": "12645207170dd71e131ead4d2a9a3a83c45f773d",
+        "commit": "b876c491208d87efdb11e7272aece8cd20faa7fc",
         "subdir": "config"
       }
     },
@@ -296,7 +282,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "re2/v2025-11-05",
-        "commit": "12645207170dd71e131ead4d2a9a3a83c45f773d",
+        "commit": "b876c491208d87efdb11e7272aece8cd20faa7fc",
         "subdir": "targets"
       }
     },
@@ -305,7 +291,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "boringssl/v0.20260803.0",
-        "commit": "11cd6b9d74ca3e8fbf5a981380a7ad41e26285e5",
+        "commit": "70d46f21c6c31a72ab6532565edde96e51637e1f",
         "subdir": "config"
       }
     },
@@ -314,7 +300,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "boringssl/v0.20260803.0",
-        "commit": "11cd6b9d74ca3e8fbf5a981380a7ad41e26285e5",
+        "commit": "70d46f21c6c31a72ab6532565edde96e51637e1f",
         "subdir": "targets"
       }
     },
@@ -323,7 +309,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "zlib/v1.3.1",
-        "commit": "bed9d827862863261b547d6ae45bfb4079102e4f",
+        "commit": "3352985a4a74c02f7498e72e297309cddd792ad8",
         "subdir": "targets"
       }
     },
@@ -339,8 +325,14 @@
       "target_root": "grpc/protobuf/targets",
       "bindings": {
         "rules": "grpc/protobuf/rules",
-        "zlib": "grpc/zlib",
-        "absl": "grpc/absl"
+        "absl": "grpc/absl",
+        "zlib": "grpc/zlib"
+      }
+    },
+    "targets": {
+      "repository": {
+        "type": "file",
+        "path": "targets"
       }
     }
   }
