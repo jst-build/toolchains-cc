@@ -13,17 +13,15 @@
       "config": "bundled.json",
       "url": "https://github.com/jst-build/imports-cc.git",
       "repos": [
-        {"alias": "grpc", "map": {"toolchain": "base_toolchain"}},
-        {"repo": "protobuf", "map": {"toolchain": "base_toolchain"}}
+        {"alias": "grpc", "remap": {"toolchain": "base_toolchain"}},
+        {"repo": "protobuf", "remap": {"toolchain": "base_toolchain"}}
       ]
     }
   ],
   "repositories": {
-    "targets": {"repository": {"type": "file", "path": "targets"}},
     "toolchain": {
       "repository": "base_toolchain",
-      "target_root": "targets",
-      "rule_root": "base_toolchain",
+      "local_target_root": "targets",
       "bindings": {
         "base": "base_toolchain",
         "grpc": "grpc",
