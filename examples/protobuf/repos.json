@@ -13,7 +13,6 @@
     "toolchain": {
       "repository": "toolchain/base_toolchain",
       "target_root": "toolchain/targets",
-      "rule_root": "toolchain/base_toolchain",
       "bindings": {
         "base": "toolchain/base_toolchain",
         "protobuf": "toolchain/protobuf"
@@ -36,8 +35,8 @@
       "target_root": "toolchain/protobuf/protobuf/targets",
       "bindings": {
         "rules": "toolchain/protobuf/protobuf/rules",
-        "zlib": "toolchain/protobuf/zlib",
-        "absl": "toolchain/protobuf/absl"
+        "absl": "toolchain/protobuf/absl",
+        "zlib": "toolchain/protobuf/zlib"
       }
     },
     "toolchain/protobuf/absl": {
@@ -60,14 +59,13 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "17d25ee4f83e3674a44fff7b705c5d43655c795e",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "patches"
       }
     },
     "toolchain/protobuf/absl/rules": {
       "repository": "toolchain/base_toolchain",
       "target_root": "toolchain/protobuf/absl/config",
-      "rule_root": "toolchain/base_toolchain",
       "bindings": {
         "base": "toolchain/base_toolchain"
       }
@@ -75,7 +73,6 @@
     "toolchain/protobuf/protobuf/rules": {
       "repository": "toolchain/base_toolchain",
       "target_root": "toolchain/protobuf/protobuf/config",
-      "rule_root": "toolchain/base_toolchain",
       "bindings": {
         "base": "toolchain/base_toolchain"
       }
@@ -99,7 +96,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/rules-cc",
         "branch": "master",
-        "commit": "62c4b9f3524b456049e1cdf3601b7e07d0c9e4d0",
+        "commit": "889fdd1f0d055589671cedb5b7694a35ad45e60c",
         "subdir": "rules"
       }
     },
@@ -108,7 +105,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/toolchains-cc",
         "branch": "system",
-        "commit": "93ba90ae5752d72041eb9849ad53e66c82826e20",
+        "commit": "5322682e189fa9344d1f83281fb53c850ca73af7",
         "subdir": "targets"
       }
     },
@@ -117,7 +114,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "17d25ee4f83e3674a44fff7b705c5d43655c795e",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "config"
       }
     },
@@ -126,7 +123,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "absl/v20260526.0",
-        "commit": "17d25ee4f83e3674a44fff7b705c5d43655c795e",
+        "commit": "02a3ee3a9111945a7d70ed6ada31fc5ff318b9f1",
         "subdir": "targets"
       }
     },
@@ -135,7 +132,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc",
         "branch": "protobuf/v35.1",
-        "commit": "4ac7e0dd9a92b752140357cfeaabc9066e8d22a0",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "config"
       }
     },
@@ -144,7 +141,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc",
         "branch": "protobuf/v35.1",
-        "commit": "4ac7e0dd9a92b752140357cfeaabc9066e8d22a0",
+        "commit": "b5ac2eb5441d1103190f15c8a935b38d03f2e622",
         "subdir": "targets"
       }
     },
@@ -153,7 +150,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/imports-cc.git",
         "branch": "zlib/v1.3.1",
-        "commit": "944d9ed967c4b8c37dd3b52947a071a14704c92b",
+        "commit": "3352985a4a74c02f7498e72e297309cddd792ad8",
         "subdir": "targets"
       }
     },
@@ -162,7 +159,7 @@
         "type": "git",
         "repository": "https://github.com/jst-build/toolchains-cc",
         "branch": "protobuf/v35.1",
-        "commit": "d0601ee16421721b9c7cca10c332a2db8868a81e",
+        "commit": "581f3afb21f75b1d869e076f38faaeb2915e304c",
         "subdir": "targets"
       }
     }

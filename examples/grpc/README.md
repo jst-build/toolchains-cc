@@ -32,11 +32,11 @@ kill %1
 ## Use the system toolchain
 
 To switch to the system toolchain, change the branch in the `repos.in.json`,
-regenerate `repo.json` by running `jst-lock`, and rebuild:
+regenerate `repo.json` by running `jst lock`, and rebuild:
 
 ```
 sed -i 's|grpc/v[0-9\.]*|system|' repos.in.json
-jst-lock
+jst lock
 jst install -o out
 ```
 
